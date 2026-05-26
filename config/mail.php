@@ -115,4 +115,15 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Contact Form Mail Recipient
+    |--------------------------------------------------------------------------
+    |
+    | The email address that contact form submissions should be sent to.
+    |
+    */
+    'contact_recipient' => env('CONTACT_MAIL_RECIPIENT', 'blender.webservices@gmail.com'),
+
+
 ];

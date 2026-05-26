@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../david"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "bazarjan"
+	}
+}

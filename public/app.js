@@ -288,11 +288,47 @@ document.addEventListener('DOMContentLoaded', () => {
   // 6. CONTACT FORM
   // ==========================================
   const contactForm = document.getElementById('contact-form');
-  contactForm && contactForm.addEventListener('submit', e => {
+  contactForm && contactForm.addEventListener('submit', async e => {
     e.preventDefault();
-    showNotification('¡Consulta enviada! Nos pondremos en contacto contigo en breve.');
-    contactForm.reset();
+
+    const name = document.getElementById('contact-name').value;
+    const email = document.getElementById('contact-email').value;
+    const phone = document.getElementById('contact-phone').value;
+    const message = document.getElementById('contact-message').value;
+
+    const submitBtn = contactForm.querySelector('[type="submit"]');
+    const originalBtnText = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Enviando...';
+
+    try {
+      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+      const res = await fetch('/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-TOKEN': csrfToken || '',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({ name, email, phone, message }),
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.message || 'Error al enviar');
+      }
+
+      showNotification('¡Consulta enviada! Nos pondremos en contacto contigo en breve.');
+      contactForm.reset();
+    } catch (err) {
+      console.error(err);
+      showNotification('Hubo un error al enviar tu consulta. Por favor, intenta más tarde.', 'error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnText;
+    }
   });
+
 
   // ==========================================
   // NOTIFICATION TOAST
