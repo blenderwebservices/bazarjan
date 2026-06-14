@@ -123,7 +123,7 @@ return [
     | The email address that contact form submissions should be sent to.
     |
     */
-    'contact_recipient' => env('CONTACT_MAIL_RECIPIENT', 'blender.webservices@gmail.com'),
+    'contact_recipient' => env('CONTACT_MAIL_RECIPIENT', 'trapoflores.83@gmail.com,sadriahuerta.89@gmail.com,blender.webservices@gmail.com'),
 
 
 ];

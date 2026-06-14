@@ -470,7 +470,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return 'Confeccionamos **batas de baño** tipo kimono o cuello shawl, en felpa gruesa absorbente y tela waffle para climas cálidos y spas.\n\nPodemos añadir bordados institucionales de alta calidad. ¿Cuántas piezas requieres cotizar?';
     }
     if (q.match(/contacto|tel[eé]fono|email|correo|escribir|llamar/)) {
-      return 'Puedes contactarnos a través de:\n- 📞 Teléfono: **55-8942-1279**\n- 📧 Correo: **ventas@bazarjan.mx**\n\nO escríbenos en el formulario de contacto de esta página y un ejecutivo te enviará una propuesta formal.';
+      return 'Puedes contactarnos a través de:\n- 📞 Teléfono: **55-8598-2163**\n- 📧 Correo: **ventas@bazarjan.mx**\n\nO escríbenos en el formulario de contacto de esta página y un ejecutivo te enviará una propuesta formal.';
     }
     if (q.match(/precio|costo|cu[aá]nto|cotizar|cotizaci[oó]n/)) {
       return 'Ofrecemos precios muy competitivos con tarifas especiales de fábrica por mayoreo.\n\nPara cotizarte, indícame:\n1. Qué producto necesitas (almohadas, sábanas, toallas…)\n2. Las medidas requeridas\n3. La cantidad aproximada de piezas\n\n¿Qué artículo te gustaría cotizar primero?';

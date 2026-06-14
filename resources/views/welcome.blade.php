@@ -404,7 +404,7 @@
             </div>
             <div class="form-group">
               <label for="contact-phone" class="form-label">Teléfono</label>
-              <input type="tel" id="contact-phone" class="form-control" placeholder="55-1234-5678">
+              <input type="tel" id="contact-phone" class="form-control" placeholder="55-8598-2163">
             </div>
             <div class="form-group">
               <label for="contact-message" class="form-label">Mensaje *</label>

@@ -19,6 +19,10 @@ class ContactController extends Controller
 
         $recipient = config('mail.contact_recipient', 'blender.webservices@gmail.com');
 
+        if (is_string($recipient)) {
+            $recipient = array_map('trim', explode(',', $recipient));
+        }
+
         Mail::to($recipient)->send(new ContactSubmitted($validated));
 
         return response()->json([

@@ -26,7 +26,9 @@ class ContactTest extends TestCase
         ]);
 
         Mail::assertSent(ContactSubmitted::class, function (ContactSubmitted $mail) {
-            return $mail->hasTo('blender.webservices@gmail.com') &&
+            return $mail->hasTo('trapoflores.83@gmail.com') &&
+                   $mail->hasTo('sadriahuerta.89@gmail.com') &&
+                   $mail->hasTo('blender.webservices@gmail.com') &&
                    $mail->data['name'] === 'John Doe' &&
                    $mail->data['email'] === 'john.doe@example.com' &&
                    $mail->data['phone'] === '1234567890' &&
